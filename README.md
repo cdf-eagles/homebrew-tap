@@ -67,6 +67,8 @@ SonarCloud analyses every pull request and `main` on its own (automatic analysis
 
 Dependabot opens weekly pull requests for the Python tools, the hooks, and the actions; the weekly Tool drift job covers gitleaks and the Snyk CLI.
 
-## License
+## Licenses
 
-BSD 3-Clause; see `LICENSE`. Each formula's software carries its own license.
+The files in this repository are under the [BSD 3-Clause license](LICENSE).
+
+Each formula installs software that keeps its own license, named in the formula's `license` line: `findbig` is under the BSD 3-Clause license and runs on Homebrew's `python@3.15` (Python Software Foundation License 2.0), which Homebrew installs from its own formula. The tap publishes no bottles; Homebrew installs each formula from the source archive it names.
