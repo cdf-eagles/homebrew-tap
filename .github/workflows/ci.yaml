@@ -150,6 +150,25 @@ jobs:
             exit 1
           fi
 
+      # hvac's test runs under the ansible formula's Python, so this job fails
+      # when ansible moves to a Python the formula does not depend on.
+      - name: Install hvac with its test dependency
+        run: brew install --formula --include-test --verbose cdf-eagles/tap/hvac
+
+      - name: Test hvac
+        run: brew test --verbose cdf-eagles/tap/hvac
+
+      - name: Check hvac's uninstall
+        run: |
+          set -euo pipefail
+          py="$(brew --prefix ansible)/libexec/bin/python"
+          "${py}" -c 'import hvac'
+          brew uninstall --formula cdf-eagles/tap/hvac
+          if "${py}" -c 'import hvac' 2>/dev/null; then
+            echo "::error::the ansible formula's Python still imports hvac after the uninstall"
+            exit 1
+          fi
+
   snyk:
     name: Snyk
     runs-on: ubuntu-24.04

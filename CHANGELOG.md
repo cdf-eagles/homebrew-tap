@@ -1,5 +1,7 @@
 # Changelog
 
+- 2026-12-12
+  - New `hvac` formula: hvac 2.4.0 for the Python of Homebrew's `ansible` formula, installed without its dependencies where Ansible's virtual environment imports it, so a `brew upgrade` of ansible no longer drops it. Its test imports hvac with ansible's Python, and CI installs, tests, and uninstalls it. Found internally from backlog item 730.
 - 2026-12-06
   - Continuous integration (CI) pins the Snyk command-line tool 1.1309.1 (by version and checksum) in place of 1.1308.4, the newest releases the CI runners can install. Found internally from backlog item 637.
 - 2026-12-05
