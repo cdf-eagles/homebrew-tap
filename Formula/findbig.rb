@@ -3,8 +3,8 @@ class Findbig < Formula
 
   desc "List the largest files and directories under a directory"
   homepage "https://github.com/cdf-eagles/py-findbig"
-  url "https://github.com/cdf-eagles/py-findbig/archive/refs/tags/v0.7.0.tar.gz"
-  sha256 "9a8f1fdfe2ea4daa6b69e28cfe5eb161cf64911fab5cd30444749035409c61d0"
+  url "https://github.com/cdf-eagles/py-findbig/archive/refs/tags/v0.7.1.tar.gz"
+  sha256 "576120a67617362357a578c2eb581c86ea38734dc5970dc45c9bd27728d0998a"
   license "BSD-3-Clause"
 
   depends_on "python@3.15"
