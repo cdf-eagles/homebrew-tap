@@ -1,5 +1,8 @@
 # Changelog
 
+- 2026-12-23
+  - The README is shorter. The checks, testing a formula, how the `hvac` formula works, continuous integration (CI), and tool versions are in `CONTRIBUTING.md`, which now names `Snyk` among the required checks. Found internally from backlog item 847.
+  - The README shows a license badge, and no longer the quality gate one, which SonarCloud does not compute for this repository. Found internally from backlog item 847.
 - 2026-12-12
   - New `hvac` formula: hvac 2.4.0 for the Python of Homebrew's `ansible` formula, installed without its dependencies where Ansible's virtual environment imports it, so a `brew upgrade` of ansible no longer drops it. Its test imports hvac with ansible's Python, and CI installs, tests, and uninstalls it. Found internally from backlog item 730.
 - 2026-12-06
