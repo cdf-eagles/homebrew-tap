@@ -1,5 +1,8 @@
 # Changelog
 
+- 2026-12-25
+  - Every Linux job runs on GitHub's Ubuntu 26.04 image instead of Ubuntu 24.04, and the Tool drift call moves to v1.1.3, which does too. `.github/actionlint.yaml` declares the `ubuntu-26.04` label, which actionlint v1.7.12 does not know yet. Found internally from backlog item 664.
+  - Outside the Formula job, continuous integration (CI) installs no Python package released less than seven days ago, dependencies and those of pre-commit's Python hooks included, so a compromised release has a week to be found before CI runs it. Dependabot's version updates wait the same seven days, and `CONTRIBUTING.md` says how to merge a security update sooner. Found internally from backlog item 861.
 - 2026-12-23
   - The README is shorter. The checks, testing a formula, how the `hvac` formula works, continuous integration (CI), and tool versions are in `CONTRIBUTING.md`, which now names `Snyk` among the required checks. Found internally from backlog item 847.
   - The README shows a license badge, and no longer the quality gate one, which SonarCloud does not compute for this repository. Found internally from backlog item 847.
