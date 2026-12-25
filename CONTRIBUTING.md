@@ -7,6 +7,7 @@ A new py-findbig or hvac release changes its formula's `url` and `sha256` throug
 ## Checks
 
 ```sh
+export PIP_UPLOADED_PRIOR_TO=P7D
 python3 -m venv .venv
 .venv/bin/pip install -r ci/requirements.txt
 export PATH="$PWD/.venv/bin:$PATH"
@@ -65,3 +66,14 @@ SonarCloud and Snyk's GitHub integration also check pull requests. SonarCloud's 
 | gitleaks and the Snyk command-line tool, each with a checksum, and Python in CI | `env:` in `.github/workflows/ci.yaml` | Hand |
 | A formula's Python | `depends_on "python@3.y"`: follows Homebrew's `python3` for `findbig` and `ansible` for `hvac` | Hand |
 | `poetry-core`, hvac's build backend | Its `resource` in `Formula/hvac.rb` | Hand |
+
+### Package cooldown
+
+Outside the Formula job, CI installs no Python package released less than seven
+days ago (`PIP_UPLOADED_PRIOR_TO` in `ci.yaml`), and Dependabot's version updates
+wait the same seven days.
+
+Its security updates do not wait, so CI fails on one for a Python package until
+the release is seven days old. To merge it sooner, push a commit to its branch
+that sets `PIP_UPLOADED_PRIOR_TO` to `P0D` in `ci.yaml`, and restore `P7D` once
+the release is seven days old.
