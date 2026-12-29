@@ -2,7 +2,7 @@
 
 Pull requests are squash merged into `main`, which accepts only signed commits. Name branches `<type>/<short-description>`, with type `feat`, `fix`, `chore`, `docs`, or `ci`.
 
-A new py-findbig or hvac release changes its formula's `url` and `sha256` through a pull request. The tap itself has no versions or releases.
+A new py-findbig, hvac, or PyYAML release changes its formula's `url` and `sha256` through a pull request. The tap itself has no versions or releases.
 
 ## Checks
 
@@ -40,6 +40,12 @@ For `hvac`, add `--include-test` to `brew install`, which also installs `ansible
 
 To fix that failure, change `depends_on "python@3.y"` in `Formula/hvac.rb`, add a `revision` line, and update the Python version in the README's Licenses section. After the merge, run `brew upgrade hvac`.
 
+## The pyyaml formula
+
+- PyYAML goes into the site-packages of the `python@3.y` it depends on, which must be the one Homebrew's `python3` runs. The weekly run imports it with `python3`, so it fails when Homebrew moves `python3` to a newer Python. The fix is the one for `hvac`, in `Formula/pyyaml.rb`.
+- `PYYAML_FORCE_LIBYAML=0` builds PyYAML without its libyaml extension, so the build needs neither Cython nor a compiler.
+- Homebrew formulae that bundle their own PyYAML, such as `ansible`, keep using it: a virtual environment's own packages come first.
+
 ## Continuous integration
 
 The continuous integration (CI) workflow, `.github/workflows/ci.yaml`, runs on pull requests to `main`, pushes to `main`, weekly, and by hand. Every job but Tool drift must pass before a merge.
@@ -64,7 +70,7 @@ SonarCloud and Snyk's GitHub integration also check pull requests. SonarCloud's 
 | Pre-commit hooks | `.pre-commit-config.yaml` | Dependabot |
 | Actions | `.github/workflows/ci.yaml` | Dependabot |
 | gitleaks and the Snyk command-line tool, each with a checksum, and Python in CI | `env:` in `.github/workflows/ci.yaml` | Hand |
-| A formula's Python | `depends_on "python@3.y"`: follows Homebrew's `python3` for `findbig` and `ansible` for `hvac` | Hand |
+| A formula's Python | `depends_on "python@3.y"`: follows Homebrew's `python3` for `findbig` and `pyyaml`, and `ansible` for `hvac` | Hand |
 | `poetry-core`, hvac's build backend | Its `resource` in `Formula/hvac.rb` | Hand |
 
 ### Package cooldown

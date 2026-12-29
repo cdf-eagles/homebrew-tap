@@ -171,6 +171,27 @@ jobs:
             exit 1
           fi
 
+      - name: Install pyyaml
+        run: brew install --formula --verbose cdf-eagles/tap/pyyaml
+
+      - name: Test pyyaml
+        run: brew test --verbose cdf-eagles/tap/pyyaml
+
+      # Fails when Homebrew's python3 moves to a Python the formula does not
+      # depend on. It imports a name, because the __pycache__ folder left after
+      # the uninstall still imports as an empty yaml.
+      - name: Check that python3 imports pyyaml, and the uninstall
+        run: |
+          set -euo pipefail
+          py="$(brew --prefix)/bin/python3"
+          "${py}" --version
+          "${py}" -c 'from yaml import safe_load'
+          brew uninstall --formula cdf-eagles/tap/pyyaml
+          if "${py}" -c 'from yaml import safe_load' 2>/dev/null; then
+            echo "::error::Homebrew's python3 still imports yaml after the uninstall"
+            exit 1
+          fi
+
   snyk:
     name: Snyk
     runs-on: ubuntu-26.04
