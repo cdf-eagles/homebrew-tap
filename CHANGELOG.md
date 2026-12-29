@@ -1,5 +1,7 @@
 # Changelog
 
+- 2026-12-28
+  - New `pyyaml` formula: PyYAML 6.0.5 for Homebrew's `python3`, which homebrew-core no longer packages. It is the pure Python build, without the libyaml extension. Continuous integration (CI) installs it, imports it with `python3`, and uninstalls it. Found internally from backlog item 901.
 - 2026-12-25
   - Every Linux job runs on GitHub's Ubuntu 26.04 image instead of Ubuntu 24.04, and the Tool drift call moves to v1.1.3, which does too. `.github/actionlint.yaml` declares the `ubuntu-26.04` label, which actionlint v1.7.12 does not know yet. Found internally from backlog item 664.
   - Outside the Formula job, continuous integration (CI) installs no Python package released less than seven days ago, dependencies and those of pre-commit's Python hooks included, so a compromised release has a week to be found before CI runs it. Dependabot's version updates wait the same seven days, and `CONTRIBUTING.md` says how to merge a security update sooner. Found internally from backlog item 861.
