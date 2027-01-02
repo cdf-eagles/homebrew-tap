@@ -48,19 +48,21 @@ To fix that failure, change `depends_on "python@3.y"` in `Formula/hvac.rb`, add 
 
 ## Continuous integration
 
-The continuous integration (CI) workflow, `.github/workflows/ci.yaml`, runs on pull requests to `main`, pushes to `main`, weekly, and by hand. Every job but Tool drift must pass before a merge.
+The continuous integration (CI) workflow, `.github/workflows/ci.yaml`, runs on pull requests to `main`, pushes to `main`, weekly, and by hand. Lint, Secret scan, Formula, and Security scan must pass before a merge.
 
 | Job | Does |
 |---|---|
 | Lint | yamllint and the pre-commit hooks |
 | Secret scan | gitleaks over the full history |
 | Formula | On macOS 15: `brew style`, `brew audit`, and an install, test, and uninstall of each formula |
-| Snyk | Fails on a high or critical issue in `ci/requirements.txt`, a scan error, or a missing `SNYK_TOKEN` |
+| Security scan | Scans the source code, the dependencies, and any Dockerfiles with open-source scanners. [Security scan](https://github.com/cdf-eagles/.github/blob/main/docs/security-scan.md) says what fails and how to accept a finding |
+| Snyk | Weekly and by hand; fails on a high or critical issue in `ci/requirements.txt`, a scan error, or a missing `SNYK_TOKEN` |
+| Weekly report | Weekly; opens an issue when the security scan or Snyk fails |
 | Tool drift | Weekly; opens an issue when gitleaks, Python, or the Snyk command-line tool is behind |
 
-SonarCloud and Snyk's GitHub integration also check pull requests. SonarCloud's quality gate is not required.
+SonarCloud also checks pull requests. Its quality gate is not required.
 
-`SNYK_TOKEN` is both an Actions and a Dependabot secret, because Dependabot's pull requests cannot read Actions secrets.
+`SNYK_TOKEN` is an Actions secret.
 
 ### Where versions live
 
